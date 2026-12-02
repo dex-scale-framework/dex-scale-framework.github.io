@@ -1,6 +1,6 @@
 "use strict";
 
-const overviewVersion = "860ef1da52";
+const overviewVersion = "6b93b10f0e";
 
 const skillDoFs = {
   "standup-mass": 29,
