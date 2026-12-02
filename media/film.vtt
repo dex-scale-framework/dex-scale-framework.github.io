@@ -1,0 +1,133 @@
+WEBVTT
+
+1
+00:00:14.000 --> 00:00:19.500
+DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale
+
+2
+00:00:19.500 --> 00:00:25.000
+Independent simulation and learning, across many experiments.
+
+3
+00:00:32.000 --> 00:00:35.000
+Even a reward edit can force a restart.
+
+4
+00:00:35.000 --> 00:00:38.000
+Experiment changes can interrupt both.
+
+5
+00:00:38.000 --> 00:00:40.750
+Checkpoints survive; execution restarts.
+
+6
+00:00:40.750 --> 00:00:46.750
+Imagine a robot learning lab that never stops.
+
+7
+00:00:46.750 --> 00:00:49.750
+Give each component its own lifetime.
+
+8
+00:00:49.750 --> 00:00:53.250
+Manage collection and learning independently.
+
+9
+00:00:53.250 --> 00:00:56.250
+Run many experiments across an elastic fleet.
+
+10
+00:00:59.000 --> 00:01:03.500
+Plan, create and validate training environments.
+
+11
+00:01:03.500 --> 00:01:06.500
+Save the validated task to the Task Library.
+
+12
+00:01:06.500 --> 00:01:10.500
+Train a new robot skill: Carry.
+
+13
+00:01:10.500 --> 00:01:14.000
+Ask for a more upright carrying posture.
+
+14
+00:01:14.000 --> 00:01:18.000
+The LLM edits the reward while learning continues.
+
+15
+00:01:18.000 --> 00:01:22.000
+Submit the edit. Everything else stays the same.
+
+16
+00:01:25.000 --> 00:01:30.000
+Evaluate the upright Carry policy.
+
+17
+00:01:30.000 --> 00:01:34.000
+Keep the evaluated checkpoint for the next run.
+
+18
+00:01:34.000 --> 00:01:37.500
+Elastic Cotraining across tasks
+
+19
+00:01:37.500 --> 00:01:41.000
+Elastic Cotraining: Reach, Grasp and Repose
+
+20
+00:01:41.000 --> 00:01:45.000
+Elastic Cotraining: PhysX + Newton
+
+21
+00:01:45.000 --> 00:01:49.000
+Elastic Cotraining: RTX + Warp
+
+22
+00:01:49.000 --> 00:01:52.500
+Elastic Cotraining: Add collectors
+
+23
+00:01:52.500 --> 00:01:55.750
+Elastic Cotraining: Add nodes
+
+24
+00:01:55.750 --> 00:01:59.000
+Elastic Cotraining: Add learners
+
+25
+00:01:59.000 --> 00:02:04.000
+Learned from scratch · Simulation only. No demonstrations or offline training data. Skills can build on earlier learned policies.
+
+26
+00:02:47.500 --> 00:02:51.000
+Monitor the fleet and its resources.
+
+27
+00:02:51.000 --> 00:02:54.500
+Inspect active training jobs.
+
+28
+00:02:54.500 --> 00:02:58.500
+Follow the Dex Agent's activity.
+
+29
+00:02:58.500 --> 00:03:02.500
+Browse checkpoints in the Policy Library.
+
+30
+00:03:02.500 --> 00:03:06.000
+Review policy playback settings.
+
+31
+00:03:06.000 --> 00:03:09.500
+Grow the fleet as training evolves.
+
+32
+00:03:09.500 --> 00:03:15.000
+DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale
+
+33
+00:03:22.000 --> 00:03:26.000
+DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale

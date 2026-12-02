@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#080a08" />
+    <meta
+      name="description"
+      content="DexScale makes robot-learning experiments live-editable by humans and LLM agents in one distributed workspace. Evaluate, revise the experiment and keep building on what works."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale" />
+    <meta
+      property="og:description"
+      content="A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale. Live-edit experiments, mix experience and scale compute. Evaluate, refine and keep building on what works."
+    />
+    <meta property="og:image" content="https://dex-scale-framework.github.io/media/social-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="DexScale — Keep the learning on. A simulated H2 robot grasps and lifts a flower."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale</title>
+    <link rel="icon" type="image/png" href="media/mascot.png" />
+    <link
+      rel="preload"
+      href="media/sans.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="media/sans-bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="media/hero.webp" as="image" />
+    <link rel="stylesheet" href="styles.css?v=bccdde8604" />
+    <link rel="stylesheet" href="replay-flow.css" />
+    <script src="app.js?v=e063cb645d" defer></script>
+    <script src="replay-flow.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="nvidia-brand" href="#" aria-label="DexScale home — NVIDIA"><img src="media/nvidia-logo-white.svg" alt="NVIDIA" width="140" height="27" /></a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#live-edit">Live editing</a><a href="#sources">Co-training</a
+        ><a href="#data-flow">Data flow</a><a href="#scale">Scale</a><a href="#skills">Skills</a
+        ><a href="#evaluation">Evaluation</a><a href="#research">Paper</a>
+      </nav>
+      <div class="header-actions">
+        <button
+          class="motion-toggle icon-button"
+          type="button"
+          aria-label="Pause background motion"
+          aria-pressed="false"
+        >
+          <span class="pause-icon" aria-hidden="true"></span></button
+        ><button class="nav-film" data-video="film" type="button">
+          Overview Video <span aria-hidden="true">↗</span></button
+        ><button
+          class="menu-toggle icon-button"
+          aria-label="Open navigation"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          type="button"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+    <nav
+      class="mobile-nav"
+      id="mobile-nav"
+      aria-label="Mobile navigation"
+      hidden
+    >
+      <a href="#live-edit">Live editing</a><a href="#sources">Co-training</a
+      ><a href="#data-flow">Data flow</a><a href="#scale">Scale</a><a href="#skills">Skills</a
+      ><a href="#evaluation">Evaluation</a><a href="#research">Paper</a>
+    </nav>
+
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-media">
+          <video
+            class="ambient-video"
+            id="hero-video"
+            data-src="media/hero.mp4?v=3ae7b94155"
+            poster="media/hero.webp"
+            muted
+            loop
+            playsinline
+            preload="none"
+            aria-hidden="true"
+            tabindex="-1"
+          ></video>
+        </div>
+        <div class="hero-shade"></div>
+        <div class="hero-content wrap">
+          <div class="wordmark hero-brand"><img src="media/mascot.png" alt="" width="34" height="45" /><span><b>Dex</b>Scale</span></div>
+          <h1 id="hero-title">
+            <em>DexScale:</em> A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale
+          </h1>
+          <p class="hero-authors">Sam Mady · Mohak Bhardwaj · Asif Rana · Nicholas Blauch · Jessica Yin · Jayjun Lee · Patrick Yin · Karl Van Wyk · Ankur Handa · Nathan Ratliff</p>
+          <p class="hero-paper-title">Keep the <em>learning on.</em></p>
+          <p class="hero-description">
+            Researchers and LLM agents create environments, refine skills and
+            steer training as it runs. Independent simulators, GPU buffers and
+            learners let the experiment evolve across a distributed fleet.
+          </p>
+          <div class="button-row">
+            <a
+              class="button button-primary"
+              href="paper.pdf?v=00da2bfd1e"
+              target="_blank"
+              rel="noopener"
+              >Read the paper <span aria-hidden="true">↗</span></a
+            ><button
+              class="button button-light"
+              data-video="film"
+              type="button"
+            >
+              <span class="play-icon" aria-hidden="true"></span> Watch Overview Video
+              <small>3:26</small>
+            </button>
+          </div>
+        </div>
+        <div class="hero-foot wrap">
+          <a href="#live-edit"
+            ><span>01</span> Live-edit the loop <i aria-hidden="true">↓</i></a
+          ><a href="#sources"
+            ><span>02</span> Mix experience <i aria-hidden="true">↓</i></a
+          ><a href="#scale"
+            ><span>03</span> Scale independently <i aria-hidden="true">↓</i></a
+          >
+        </div>
+        <div class="hero-footage-note">
+          <span class="crosshair" aria-hidden="true">+</span> Recorded G1 &amp; H2
+          policies <span id="hero-skill">Skills in simulation</span>
+        </div>
+      </section>
+      <p class="highlights-caption">
+        <strong><span>Learned from scratch</span> <span class="highlights-divider" aria-hidden="true">·</span> <span>Simulation only</span></strong>
+      </p>
+
+      <section
+        class="architecture-section wrap"
+        aria-labelledby="architecture-title"
+      >
+        <div class="architecture-heading">
+          <p class="eyebrow">The shift</p>
+          <h2 id="architecture-title">
+            From a fixed job.<br /><em>To a live experiment.</em>
+          </h2>
+          <p>Different parts of learning need different lifetimes.</p>
+        </div>
+        <div class="architecture-compare">
+          <div class="coupled-job">
+            <span class="mini-label">Coupled execution</span>
+            <div class="monolith">
+              <span class="job-boundary">One process</span
+              ><strong
+                >Simulation <span aria-hidden="true">↔</span> RL
+                framework</strong
+              >
+              <div class="monolith-loop" aria-hidden="true"><i></i></div>
+            </div>
+            <p>
+              When an edit requires a relaunch,<br />the experiment waits on
+              setup.
+            </p>
+          </div>
+          <span class="architecture-arrow" aria-hidden="true">→</span>
+          <div class="independent-job">
+            <span class="mini-label">DexScale · independent lifetimes</span>
+            <div class="independent-modules">
+              <span class="architecture-module"
+                ><i class="module-glyph sim-glyph" aria-hidden="true"></i
+                ><strong>Simulation</strong
+                ><small>Retain the stage</small></span
+              >
+              <span class="architecture-module editable-module"
+                ><i class="module-glyph edit-glyph" aria-hidden="true">↗</i
+                ><strong>Collection</strong><small>Apply the edit</small
+                ><b class="edit-marker">EDIT</b></span
+              >
+              <span class="architecture-module"
+                ><i class="module-glyph replay-glyph" aria-hidden="true"></i
+                ><strong>Replay</strong><small>Keep experience</small></span
+              >
+              <span class="architecture-module editable-module"
+                ><i class="module-glyph learn-glyph" aria-hidden="true"></i
+                ><strong>Learning</strong><small>Keep the run</small
+                ><b class="edit-marker">EDIT</b></span
+              >
+            </div>
+            <p>
+              Update the affected components.<br />Retain the state compatible
+              with the next experiment.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section wrap live-section"
+        id="live-edit"
+        aria-labelledby="live-title"
+      >
+        <div class="section-intro">
+          <p class="eyebrow">01 / Change the experiment</p>
+          <h2 id="live-title">Live-edit the loop.<br /><em>Keep building.</em></h2>
+          <p>
+            Make the next edit as the experiment evolves. Humans and agents
+            use behavior, metrics and evaluation results to decide what
+            changes next.
+          </p>
+          <p>
+            One example: an LLM edits Box Carry's reward in place. Submit the edit
+            while simulation, replay and learners keep running.
+          </p>
+          <div class="collaborator-note">
+            <span class="avatar human-avatar">H</span
+            ><img
+              class="avatar"
+              src="media/mascot.png"
+              alt=""
+              width="32"
+              height="36"
+            /><span>Human direction.<br />Agent iteration. Continuous learning.</span>
+          </div>
+          <button class="text-link" data-video="live-edit" type="button">
+            Watch the reward-edit example <span aria-hidden="true">↗</span>
+          </button>
+          <p class="edit-boundary-note">
+            New experience uses the revised reward. Previously collected rewards
+            remain unchanged.
+          </p>
+        </div>
+        <div class="edit-workspace" id="edit-workspace" data-phase="ready">
+          <div class="workspace-bar">
+            <span><span class="signal-dot"></span> Example: Box Carry reward edit</span
+            ><small>Interactive walkthrough</small>
+          </div>
+          <div class="edit-main">
+            <div class="carry-preview">
+              <video
+                class="ambient-video"
+                id="carry-video"
+                data-src="media/carry-before.mp4"
+                poster="media/carry-before.webp"
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+              ></video
+              ><span class="video-label" id="carry-label"
+                >Before refinement</span
+              >
+              <div
+                class="carry-comparison"
+                role="group"
+                aria-label="Compare recorded Box Carry policies"
+              >
+                <button type="button" data-carry="before" aria-pressed="true">
+                  Before
+                </button>
+                <button type="button" data-carry="after" aria-pressed="false">
+                  After further training
+                </button>
+              </div>
+            </div>
+            <div class="reward-editor">
+              <span class="editor-author"
+                ><span class="author-dot human-dot"></span> Human feedback</span
+              >
+              <p class="editor-message">“Keep the torso upright.”</p>
+              <span class="editor-author agent-author"
+                ><span class="author-dot"></span> Experimenter agent</span
+              >
+              <div class="reward-change">
+                <span>Torso upright</span
+                ><strong id="reward-direction">↑</strong>
+              </div>
+              <div class="reward-track"><span></span><i></i></div>
+              <div class="revision">
+                <span>Reward v1</span><span aria-hidden="true">→</span
+                ><strong>Reward v2</strong>
+              </div>
+              <button
+                class="apply-edit button button-primary"
+                id="apply-edit"
+                type="button"
+              >
+                Apply reward edit <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </div>
+          <div
+            class="edit-flow"
+            aria-label="Simulation, collector, replay and learner"
+          >
+            <div class="flow-unit sim-unit">
+              <span class="mini-label">Simulation</span><strong>Loaded</strong
+              ><small>Stage retained</small>
+            </div>
+            <span class="flow-link collection-link" aria-hidden="true"></span>
+            <div class="flow-unit collector-unit">
+              <span class="mini-label">Collector</span
+              ><strong id="collector-reward">Reward v1</strong
+              ><small id="collector-state">Collecting</small>
+            </div>
+            <span class="flow-link collection-link" aria-hidden="true"></span>
+            <div class="flow-unit replay-unit">
+              <span class="mini-label">Replay</span>
+              <div class="replay-blocks" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <small>Retained</small>
+            </div>
+            <span class="flow-link" aria-hidden="true"></span>
+            <div class="flow-unit learner-unit">
+              <span class="mini-label"
+                >Learner <span class="signal-dot"></span></span
+              ><strong>Same run</strong
+              ><svg
+                class="learning-trace"
+                viewBox="0 0 120 23"
+                aria-label="Learning continues"
+              >
+                <path
+                  d="M0 20 C8 20 10 9 18 13 S30 23 40 12 S53 19 64 8 S78 14 87 5 S101 13 120 2"
+                />
+                <circle r="2.5" cx="115" cy="3" />
+              </svg>
+            </div>
+          </div>
+          <div class="edit-status">
+            <span id="edit-status" role="status" aria-live="polite"
+              >Make an edit. Follow what changes—and what stays.</span
+            ><button class="text-link" id="compare-carry" type="button">
+              Compare the behavior <span aria-hidden="true">↑</span>
+            </button>
+          </div>
+          <p class="carry-note" id="carry-note" hidden>
+            Later recorded policy, after further training. These clips do not
+            isolate the effect of one reward edit.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="sources-section section"
+        id="sources"
+        aria-labelledby="sources-title"
+      >
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">02 / Expand the experience</p>
+              <h2 id="sources-title">
+                Different sources.<br /><em>Shared learning.</em>
+              </h2>
+            </div>
+            <p>
+              Let a policy learn from compatible task streams, physics engines
+              or renderers. Change where experience comes from as the experiment
+              evolves.
+            </p>
+          </div>
+          <div
+            class="source-tabs"
+            role="tablist"
+            aria-label="Experience sources"
+          >
+            <button
+              role="tab"
+              id="tab-tasks"
+              aria-selected="true"
+              aria-controls="panel-tasks"
+              data-source="tasks"
+              tabindex="0"
+            >
+              01 <span>Tasks</span></button
+            ><button
+              role="tab"
+              id="tab-physics"
+              aria-selected="false"
+              aria-controls="panel-physics"
+              data-source="physics"
+              tabindex="-1"
+            >
+              02 <span>Physics engines</span></button
+            ><button
+              role="tab"
+              id="tab-renderers"
+              aria-selected="false"
+              aria-controls="panel-renderers"
+              data-source="renderers"
+              tabindex="-1"
+            >
+              03 <span>Renderers</span>
+            </button>
+          </div>
+          <div id="source-panels"></div>
+        </div>
+      </section>
+
+      <section
+        class="section wrap replay-section"
+        id="data-flow"
+        aria-labelledby="data-flow-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Inside the data flow</p>
+            <h2 id="data-flow-title">
+              Collect. Store. Learn.<br /><em>Grow while it runs.</em>
+            </h2>
+          </div>
+          <p>
+            Collectors attach and claim slots. The slot manager coordinates
+            access; experience flows directly into GPU storage. Learners read
+            completed batches. Add nodes, collectors and learners to the live experiment.
+          </p>
+        </div>
+        <div id="replay-flow"></div>
+        <p class="replay-scope">
+          One node’s replay allocation. Each learner owns a GPU shard;
+          completed data remains available for replay until retention permits reuse.
+        </p>
+      </section>
+
+      <section
+        class="section wrap scale-section"
+        id="scale"
+        aria-labelledby="scale-title"
+      >
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">03 / Disaggregate. Then scale.</p>
+            <h2 id="scale-title">
+              Independent lifetimes.<br /><em>Room to grow.</em>
+            </h2>
+          </div>
+          <p>
+            Simulation, collection and learning have different jobs—and
+            different lifetimes. Place and scale them independently across a
+            shared GPU fleet.
+          </p>
+        </div>
+        <div class="fleet-explorer">
+          <div class="fleet-control">
+            <span class="mini-label">Explore resource allocation</span>
+            <h3>Give each experiment<br />the resources it needs.</h3>
+            <div class="range-control">
+              <label for="collector-gpus"
+                >Collector GPUs
+                <output for="collector-gpus" id="collector-value"
+                  >8</output
+                ></label
+              ><input
+                id="collector-gpus"
+                type="range"
+                min="4"
+                max="24"
+                step="4"
+                value="8"
+              />
+            </div>
+            <div class="range-control learner-range">
+              <label for="learner-gpus"
+                >Learner GPUs
+                <output for="learner-gpus" id="learner-value">4</output></label
+              ><input
+                id="learner-gpus"
+                type="range"
+                min="3"
+                max="12"
+                step="1"
+                value="4"
+              />
+            </div>
+            <p class="allocation-note">
+              Each active node keeps a collector and learner for node-local
+              replay.
+            </p>
+            <div class="fleet-summary">
+              <strong id="node-count">3</strong
+              ><span
+                >nodes allocated<br /><small
+                  >4 GPU slots per node in this layout</small
+                ></span
+              >
+            </div>
+            <button class="text-link" data-video="dashboard" type="button">
+              See the recorded fleet dashboard
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div class="rack-area">
+            <div class="rack-bar">
+              <span
+                ><span class="signal-dot"></span> Shared research
+                workspace</span
+              >
+              <div class="rack-legend">
+                <span><i></i> Collection</span><span><i></i> Learning</span>
+              </div>
+            </div>
+            <div
+              class="rack-grid"
+              id="rack-grid"
+              aria-label="GPU allocation diagram"
+            ></div>
+            <div class="rack-foot">
+              <span>Multiple experiments. Multiple workloads per node.</span
+              ><span id="available-slots" role="status"
+                >12 / 36 slots allocated</span
+              >
+            </div>
+          </div>
+        </div>
+        <button class="dashboard-preview" data-video="dashboard" type="button">
+          <span class="dashboard-copy">
+            <span class="eyebrow">Inside DexScale</span>
+            <strong>A research fleet.<br />Always in motion.</strong>
+            <span>Watch the dashboard <b aria-hidden="true">↗</b></span>
+            <small>22-second walkthrough · 20 November 2026</small>
+          </span>
+          <span class="dashboard-image"
+            ><img
+              src="media/dashboard.webp"
+              alt="DexScale dashboard showing active jobs across the research fleet"
+              width="1920"
+              height="850"
+              loading="lazy"
+          /></span>
+        </button>
+      </section>
+
+      <section
+        class="section skills-section"
+        id="skills"
+        aria-labelledby="skills-title"
+      >
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">04 / From experiments to skills</p>
+              <h2 id="skills-title">
+                Observe. Refine.<br /><em>Discover what's next.</em>
+              </h2>
+            </div>
+            <div>
+              <p>
+                <strong>Skills learned with reinforcement learning in simulation.</strong>
+                No demonstrations or offline training data were provided. Some skills build on earlier learned policies.
+              </p>
+              <p>Counts refer to controlled joint DoF, excluding fixed and decorative joints.</p>
+              <span class="interaction-hint"
+                >Hover to preview · select to watch</span
+              >
+            </div>
+          </div>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <section
+        class="section wrap flywheel-section"
+        id="evaluation"
+        aria-labelledby="flywheel-title"
+      >
+        <div class="flywheel-copy">
+          <p class="eyebrow">Close the evaluation loop</p>
+          <h2 id="flywheel-title">Evaluate.<br /><em>Then evolve.</em></h2>
+          <p>
+            Environment designers shape and validate tasks. Experimenters
+            evaluate policies through rollouts, metrics and failure traces,
+            then choose the next edit, curriculum or compute allocation.
+            Humans and LLM agents can collaborate at every step.
+          </p>
+          <p class="quiet">
+            Agent-optional. Model-agnostic. A shared CLI and API.
+          </p>
+        </div>
+        <div class="discovery-loop">
+          <div class="library-block">
+            <span class="library-icon" aria-hidden="true">▤</span>
+            <div>
+              <span class="mini-label">Task Library</span>
+              <h3>Reusable definitions</h3>
+              <p>Simulation · observations · resets · objectives</p>
+            </div>
+          </div>
+          <div class="loop-track">
+            <div><span>01</span><strong>Train</strong></div>
+            <i aria-hidden="true">→</i>
+            <div class="evaluation-step"><span>02</span><strong>Evaluate</strong></div>
+            <i aria-hidden="true">→</i>
+            <div><span>03</span><strong>Refine</strong></div>
+          </div>
+          <p class="evaluation-feedback">
+            <strong>Needs improvement?</strong> Edit, train and evaluate again.
+          </p>
+          <p class="evaluation-bank">
+            <span aria-hidden="true">↓</span> Meets your criteria? Bank the checkpoint.
+          </p>
+          <div class="library-block policy-library">
+            <span class="library-icon" aria-hidden="true">▣</span>
+            <div>
+              <span class="mini-label">Policy Library</span>
+              <h3>Evaluated checkpoints</h3>
+              <p>
+                Preserve selected checkpoints and their lineage for the next trial.
+              </p>
+            </div>
+          </div>
+          <div class="loop-return">
+            <span aria-hidden="true">↖</span> Reuse the policy and what you
+            learned to shape the next experiment.
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="research-section section"
+        id="research"
+        aria-labelledby="research-title"
+      >
+        <div class="wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">The research</p>
+              <h2 id="research-title">
+                More iteration.<br /><em>Less reinitialization.</em>
+              </h2>
+            </div>
+            <a
+              class="button button-outline"
+              href="paper.pdf?v=00da2bfd1e"
+              target="_blank"
+              rel="noopener"
+              >Read the paper <span aria-hidden="true">↗</span></a
+            >
+          </div>
+          <div class="research-grid">
+            <article class="result-panel">
+              <span class="mini-label">Cluster revision latency</span>
+              <div class="result-number">93.4<span>%</span></div>
+              <h3>Lower edit-to-first-update time</h3>
+              <div class="benchmark-bar">
+                <div><span>Full relaunch</span></div>
+                <i></i>
+              </div>
+              <div class="benchmark-bar fast">
+                <div>
+                  <span>Retained-stage reload</span>
+                </div>
+                <i></i>
+              </div>
+              <p class="measurement-note">
+                One recorded comparison per route. Retained-stage reload
+                restores a checkpoint into fresh learner and replay allocations;
+                it is distinct from the live-edit walkthrough. Queueing and
+                initial instance setup are excluded.
+              </p>
+            </article>
+            <article class="paper-panel">
+              <span class="mini-label">The paper, in brief</span>
+              <h3>A Disaggregated, Live-Editable Framework for<br />Continual Robot Learning at Scale</h3>
+              <p>
+                DexScale separates simulation, GPU experience storage and learning.
+                Researchers and LLM agents revise tasks and rewards, cotrain
+                across physics and rendering engines, and add collectors or
+                learners within a persistent training job.
+              </p>
+              <p>
+                The paper reports 2.97× faster training in its compared recipes
+                and a nine-day, human-guided LLM campaign spanning 1,021 launches
+                and eight specialist H2 policies. Each edit has an explicit
+                boundary for retained, restored or reset state.
+              </p>
+              <div class="paper-actions">
+                <a
+                  class="text-link"
+                  href="paper.pdf?v=00da2bfd1e"
+                  target="_blank"
+                  rel="noopener"
+                  >Open the manuscript <span aria-hidden="true">↗</span></a
+                ><button class="text-link" data-video="film" type="button">
+                  Watch Overview Video <span aria-hidden="true">↗</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing-section" aria-labelledby="closing-title">
+        <div class="closing-glow" aria-hidden="true"></div>
+        <div class="wrap">
+          <p class="eyebrow">DexScale</p>
+          <h2 id="closing-title">
+            Keep the learning on.<br /><em>Keep discovering.</em>
+          </h2>
+          <p>Live-edit. Train. Evaluate. Refine. A shared research loop, at scale.</p>
+          <div class="button-row">
+            <a
+              class="button button-primary"
+              href="paper.pdf?v=00da2bfd1e"
+              target="_blank"
+              rel="noopener"
+              >Read the paper <span aria-hidden="true">↗</span></a
+            ><button
+              class="button button-outline"
+              data-video="film"
+              type="button"
+            >
+              Watch Overview Video <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+          <div class="formation-finale">
+            <video class="ambient-video" data-src="media/formation.mp4" data-poster="media/formation.webp" muted loop playsinline preload="none" aria-label="Recorded simulated robots arranged to spell DexScale"></video>
+          </div>
+        </div>
+
+      </section>
+    </main>
+    <footer class="site-footer wrap">
+      <a class="wordmark" href="#"
+        ><img src="media/mascot.png" alt="" width="27" height="36" /><span
+          ><b>Dex</b>Scale</span
+        ></a
+      ><span>A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale</span
+      ><a href="#main">Back to top ↑</a>
+    </footer>
+
+    <dialog
+      class="video-dialog"
+      id="video-dialog"
+      aria-labelledby="video-title"
+    >
+      <div class="dialog-bar">
+        <div>
+          <h2 id="video-title"></h2>
+          <p id="video-description"></p>
+        </div>
+        <button
+          type="button"
+          class="dialog-close icon-button"
+          aria-label="Close video"
+        >
+          ×
+        </button>
+      </div>
+      <video id="dialog-video" controls playsinline preload="metadata"></video>
+      <p class="video-error" role="alert" hidden>
+        Playback failed.
+        <a id="video-download" href="#" download>Download the video instead.</a>
+      </p>
+    </dialog>
+  </body>
+</html>
