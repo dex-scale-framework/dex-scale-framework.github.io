@@ -1520,6 +1520,15 @@ small {
   color: #93a286;
   margin: 5px 0 0;
 }
+.dialog-bar p.video-music-credit {
+  font-size: 11px;
+  line-height: 1.5;
+}
+.video-music-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .dialog-close {
   font-size: 29px;
 }

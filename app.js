@@ -1,6 +1,6 @@
 "use strict";
 
-const overviewVersion = "6b93b10f0e";
+const overviewVersion = "1623e5653c";
 
 const skillDoFs = {
   "standup-mass": 29,
@@ -25,7 +25,7 @@ const media = {
   "barbox-gym": ["Feet Box Lift", "Recorded bar-hanging and box-lifting policy in simulation"],
   film: [
     "DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale",
-    "Overview Video · 3:26 · captions available",
+    "Overview Video · 3:27 · captions available",
   ],
   "live-edit": [
     "One live-edit example: Box Carry reward refinement",
@@ -301,6 +301,7 @@ function openVideo(key) {
     .forEach((video) => video.pause());
   document.querySelector("#video-title").textContent = title;
   document.querySelector("#video-description").textContent = description;
+  document.querySelector("#video-music-credit").hidden = key !== "film";
   document.querySelector(".video-error").hidden = true;
   document.querySelector("#video-download").href = `media/${key}.mp4${version}`;
   dialogVideo.querySelectorAll("track").forEach((track) => track.remove());

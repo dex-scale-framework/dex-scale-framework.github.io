@@ -97,37 +97,37 @@ Elastic Cotraining: Add nodes
 Elastic Cotraining: Add learners
 
 25
-00:01:59.000 --> 00:02:04.000
+00:01:59.000 --> 00:02:05.000
 Learned from scratch · Simulation only. No demonstrations or offline training data. Skills can build on earlier learned policies.
 
 26
-00:02:47.500 --> 00:02:51.000
+00:02:48.500 --> 00:02:52.000
 Monitor the fleet and its resources.
 
 27
-00:02:51.000 --> 00:02:54.500
+00:02:52.000 --> 00:02:55.500
 Inspect active training jobs.
 
 28
-00:02:54.500 --> 00:02:58.500
+00:02:55.500 --> 00:02:59.500
 Follow the Dex Agent's activity.
 
 29
-00:02:58.500 --> 00:03:02.500
+00:02:59.500 --> 00:03:03.500
 Browse checkpoints in the Policy Library.
 
 30
-00:03:02.500 --> 00:03:06.000
+00:03:03.500 --> 00:03:07.000
 Review policy playback settings.
 
 31
-00:03:06.000 --> 00:03:09.500
+00:03:07.000 --> 00:03:10.500
 Grow the fleet as training evolves.
 
 32
-00:03:09.500 --> 00:03:15.000
+00:03:10.500 --> 00:03:16.000
 DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale
 
 33
-00:03:22.000 --> 00:03:26.000
+00:03:23.000 --> 00:03:27.000
 DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale
