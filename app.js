@@ -1,6 +1,6 @@
 "use strict";
 
-const overviewVersion = "1623e5653c";
+const overviewVersion = "8d19d4dd6f";
 
 const skillDoFs = {
   "standup-mass": 29,
@@ -21,11 +21,12 @@ const skillDoFs = {
 };
 
 const media = {
+  "monkey-bars": ["Monkey-Bar Traversal", "Recorded H2 traversal in simulation · modeled grip support"],
   "fmb-assembly": ["Peg Insertion", "Recorded H2 insertion policy in simulation"],
   "barbox-gym": ["Feet Box Lift", "Recorded bar-hanging and box-lifting policy in simulation"],
   film: [
     "DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale",
-    "Overview Video · 3:27 · captions available",
+    "Overview Video · 3:36 · captions available",
   ],
   "live-edit": [
     "One live-edit example: Box Carry reward refinement",
@@ -60,8 +61,12 @@ const media = {
   dashboard: ["Inside the DexScale fleet", ""],
 };
 
-Object.entries(skillDoFs).forEach(([key, dof]) => {
-  media[key][1] += ` · ${dof} controlled DoF`;
+const skillControlLabels = Object.fromEntries(
+  Object.entries(skillDoFs).map(([key, dof]) => [key, `${dof} controlled DoF`]),
+);
+skillControlLabels["monkey-bars"] = "29 body DoF + 2 grip controls";
+Object.entries(skillControlLabels).forEach(([key, label]) => {
+  media[key][1] += ` · ${label}`;
 });
 media["rizon-physx-v4"][1] += " through a geometric fabric";
 
@@ -109,6 +114,7 @@ Object.entries(sourceGroups).forEach(([name, group]) => {
 });
 
 const skills = [
+  ["monkey-bars", "Monkey-Bar Traversal", ""],
   ["rizon-physx-v4", "Rizon–Sharpa Lift", ""],
   ["fmb-assembly", "Peg Insertion", ""],
   ["barbox-gym", "Feet Box Lift", ""],
@@ -133,7 +139,7 @@ skills.forEach(([key, title, speed]) => {
   card.className = "skill-card";
   card.dataset.video = key;
   card.setAttribute("aria-label", `Watch ${title}`);
-  card.innerHTML = `<video data-hover-video data-src="media/${key}.mp4${speedLabelVersions[key] ? `?v=${speedLabelVersions[key]}` : ""}" data-poster="media/${key}.webp${speedLabelVersions[key] ? `?v=${speedLabelVersions[key]}` : ""}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="skill-caption"><span><strong>${title}</strong><small>${skillDoFs[key]} controlled DoF${speed ? ` · ${speed}` : ""}</small></span><span class="skill-play" aria-hidden="true">▶</span></span>`;
+  card.innerHTML = `<video data-hover-video data-src="media/${key}.mp4${speedLabelVersions[key] ? `?v=${speedLabelVersions[key]}` : ""}" data-poster="media/${key}.webp${speedLabelVersions[key] ? `?v=${speedLabelVersions[key]}` : ""}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><span class="skill-caption"><span><strong>${title}</strong><small>${skillControlLabels[key]}${speed ? ` · ${speed}` : ""}</small></span><span class="skill-play" aria-hidden="true">▶</span></span>`;
   skillsGrid.append(card);
 });
 
@@ -541,12 +547,22 @@ document.addEventListener("keydown", (event) => {
     menuButton.focus();
   }
 });
+const highlightSkills = [
+  [3, "Flower Pick-Up"],
+  [6.75, "Monkey-Bar Traversal"],
+  [9.75, "G1 Flat-Terrain Walking"],
+  [12.75, "H2 Flat-Terrain Walking"],
+  [15.75, "Box Carry"],
+  [18.75, "Backflip"],
+  [21.75, "Stair Climbing"],
+  [30.75, "Feet Box Lift"],
+  [Infinity, "Peg Insertion"],
+];
 document
   .querySelector("#hero-video")
   .addEventListener("timeupdate", (event) => {
-    const labels = ["Flower Pick-Up", "G1 Flat-Terrain Walking", "H2 Flat-Terrain Walking", "Box Carry", "Backflip", "Stair Climbing", "Feet Box Lift", "Peg Insertion"];
-    document.querySelector("#hero-skill").textContent =
-      labels[event.target.currentTime < 18 ? Math.floor(event.target.currentTime / 3) : event.target.currentTime < 27 ? 6 : 7];
+    const [, label] = highlightSkills.find(([end]) => event.target.currentTime < end);
+    document.querySelector("#hero-skill").textContent = label;
   });
 
 const sectionObserver = new IntersectionObserver(
