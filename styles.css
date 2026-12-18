@@ -365,32 +365,6 @@ small {
 .button-outline:hover {
   border-color: var(--green);
 }
-.code-coming-soon:disabled {
-  color: #c7ccbf;
-  cursor: default;
-}
-.code-coming-soon small {
-  color: var(--green);
-  font-size: 11px;
-  font-weight: 400;
-}
-.code-nav {
-  padding: 0;
-  text-align: left;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-.code-nav small {
-  display: block;
-  margin-top: 3px;
-}
-.button.code-coming-soon {
-  gap: 12px;
-}
-.button.code-coming-soon:hover {
-  transform: none;
-  border-color: #536044;
-}
 .play-icon {
   display: inline-block;
   width: 0;
@@ -1454,6 +1428,40 @@ small {
   font-size: 11px;
   color: #99ab8c;
   margin-top: 15px;
+}
+.code-section {
+  padding-block: 64px;
+}
+.code-section .eyebrow {
+  margin-bottom: 16px;
+}
+.code-section h2 {
+  font-size: clamp(30px, 3vw, 44px);
+  margin-bottom: 32px;
+}
+.code-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.code-project {
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+.code-project h3 {
+  font-size: 26px;
+  margin-bottom: 12px;
+}
+.code-project p {
+  max-width: 430px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+@media (max-width: 640px) {
+  .code-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
 }
 .closing-section {
   position: relative;

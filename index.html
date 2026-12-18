@@ -39,7 +39,7 @@
       crossorigin
     />
     <link rel="preload" href="media/hero.webp" as="image" />
-    <link rel="stylesheet" href="styles.css?v=6100067c23" />
+    <link rel="stylesheet" href="styles.css?v=06fc153dcc" />
     <link rel="stylesheet" href="replay-flow.css" />
     <script src="app.js?v=fd97061c5c" defer></script>
     <script src="replay-flow.js" defer></script>
@@ -52,9 +52,7 @@
         <a href="#live-edit">Live editing</a><a href="#sources">Co-training</a
         ><a href="#data-flow">Data flow</a><a href="#scale">Scale</a><a href="#skills">Skills</a
         ><a href="#evaluation">Evaluation</a><a href="#research">Paper</a>
-        <button class="code-coming-soon code-nav" type="button" disabled>
-          GitHub Code <small>Coming soon</small>
-        </button>
+        <a href="#code">Code &amp; docs</a>
       </nav>
       <div class="header-actions">
         <button
@@ -86,9 +84,7 @@
       <a href="#live-edit">Live editing</a><a href="#sources">Co-training</a
       ><a href="#data-flow">Data flow</a><a href="#scale">Scale</a><a href="#skills">Skills</a
       ><a href="#evaluation">Evaluation</a><a href="#research">Paper</a>
-      <button class="code-coming-soon code-nav" type="button" disabled>
-        GitHub Code <small>Coming soon</small>
-      </button>
+      <a href="#code">Code &amp; docs</a>
     </nav>
 
     <main id="main">
@@ -135,9 +131,9 @@
               <span class="play-icon" aria-hidden="true"></span> Watch Overview Video
               <small>3:42</small>
             </button>
-            <button class="button button-outline code-coming-soon" type="button" disabled>
-              GitHub Code <small>Coming soon</small>
-            </button>
+            <a class="button button-outline" href="#code">
+              Code &amp; docs <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
         <div class="hero-foot wrap">
@@ -712,6 +708,29 @@
               </div>
             </article>
           </div>
+        </div>
+      </section>
+
+      <section class="code-section wrap" id="code" aria-labelledby="code-title">
+        <p class="eyebrow">Open source</p>
+        <h2 id="code-title">Code &amp; documentation</h2>
+        <div class="code-grid">
+          <article class="code-project" aria-labelledby="code-dexscale">
+            <h3 id="code-dexscale">DexScale</h3>
+            <p>Distributed training, persistent simulation and live experiment control.</p>
+            <div class="button-row">
+              <a class="button button-primary" href="https://github.com/NVlabs/DexScale" target="_blank" rel="noopener" aria-label="DexScale code on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="button button-outline" href="https://nvlabs.github.io/DexScale/" target="_blank" rel="noopener" aria-label="DexScale documentation">Documentation <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="code-project" aria-labelledby="code-dexrl">
+            <h3 id="code-dexrl">DexRL</h3>
+            <p>The learning library: algorithms, composable policies and replay rules.</p>
+            <div class="button-row">
+              <a class="button button-primary" href="https://github.com/NVlabs/DexRL" target="_blank" rel="noopener" aria-label="DexRL code on GitHub">GitHub <span aria-hidden="true">↗</span></a>
+              <a class="button button-outline" href="https://nvlabs.github.io/DexRL/" target="_blank" rel="noopener" aria-label="DexRL documentation">Documentation <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
         </div>
       </section>
 
